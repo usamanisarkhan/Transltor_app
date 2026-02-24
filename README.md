@@ -1,73 +1,57 @@
-# React + TypeScript + Vite
+# TalkFlow: Live Audio Translator & Smart Replies
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+TalkFlow is a modern, real-time audio translation application designed to bridge language barriers during online conversations. It captures live audio, translates it between Finnish and English, and provides context-aware reply suggestions in the speaker's language to facilitate seamless interaction.
 
-Currently, two official plugins are available:
+![Status](https://img.shields.io/badge/Status-Prototype-blue)
+![License](https://img.shields.io/badge/License-MIT-green)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Features
 
-## React Compiler
+- **Real-time Transcription:** Utilizes the Web Speech API for low-latency voice-to-text.
+- **Bi-directional Translation:** Seamlessly switch between **Finnish ⇄ English** and **English ⇄ Finnish**.
+- **Smart Reply Engine:** Analyzes incoming speech to suggest professional and context-aware responses in the source language.
+- **One-Tap Interaction:** Click any suggested reply to copy it instantly to your clipboard for quick messaging.
+- **Modern UI/UX:** A clean, responsive interface built with a focus on accessibility and ease of use.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ Technical Stack
 
-## Expanding the ESLint configuration
+- **Frontend:** React 18, TypeScript, Vite
+- **Styling:** Vanilla CSS (Custom Variable-based System)
+- **APIs:** 
+  - [Web Speech API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API) for Speech Recognition.
+  - [MyMemory API](https://mymemory.translated.net/doc/spec.php) for Neural Machine Translation.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 📦 Installation & Setup
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/YOUR_USERNAME/translator-app.git
+   cd translator-app
+   ```
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+3. **Run the development server:**
+   ```bash
+   npm run dev
+   ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+4. **Access the application:**
+   Open [http://localhost:5173](http://localhost:5173) in a supported browser (Chrome or Edge recommended).
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 📖 Usage
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+1. Select your desired language pair using the toggle button.
+2. Click **"Start Recording"** and speak into your microphone.
+3. View the live transcription and its translation in real-time.
+4. Click on a **Suggested Reply** to copy a helpful response in the speaker's language.
+
+## 📝 License
+
+Distributed under the MIT License. See `LICENSE` for more information.
+
+---
+*Built with precision to help the world talk more fluently.*
